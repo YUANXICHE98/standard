@@ -1,0 +1,48 @@
+# Vertical PROMA Compatibility Benchmark Template
+
+## Goal
+
+这是兼容性测试的通用母版。
+
+建议复制成：
+
+- `benchmarks/<project>-compatibility-benchmark.md`
+
+## Scope
+
+兼容性测试默认验证：
+
+- 不同运行环境
+- 不同 provider / model / MCP 组合
+- 不同对象类型
+- 不同版本或 package 条件
+
+## Construction Rule
+
+- 每条场景都要明确“变的是哪一层”
+- 要区分可接受差异和不可接受不兼容
+
+## Suggested Scenario Set
+
+```md
+## C1. 浏览器 / 渲染环境差异
+- 变量：
+- 预期：
+
+## C2. provider / model 差异
+- 变量：
+- 预期：
+
+## C3. MCP 可用性组合差异
+- 变量：
+- 预期：
+
+## C4. 对象类型 / 市场类型差异
+- 变量：
+- 预期：
+
+## C5. package / manifest / capability version 差异
+- 变量：
+- 预期：
+```
+
