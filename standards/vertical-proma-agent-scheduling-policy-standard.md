@@ -60,3 +60,12 @@
 ## Acceptance
 
 若没有这些策略，orchestrator 只能算概念性存在，不算成熟 agent runtime。
+
+## Common Failure Modes
+
+- 单一 workspace/session 长期占满队列，导致其他任务饥饿
+- blocked run 持续占用 active slot，阻塞新任务启动
+- 无限 retry 导致资源耗尽或外部系统被频繁调用
+- priority 设置不当，用户阻塞任务被后台任务挤压
+- concurrency 限制过松导致系统资源不足
+- approval 后恢复未重新入调度器，任务丢失

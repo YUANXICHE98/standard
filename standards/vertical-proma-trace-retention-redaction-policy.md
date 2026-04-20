@@ -83,3 +83,12 @@ trace policy 只有满足下面条件才算合格：
 2. 有 redaction rules
 3. 有 retention rules
 4. 有 export rules
+
+## Common Failure Modes
+
+- debug trace 与 audit trace 未区分，导致审计链断裂或敏感信息泄露
+- token/secret 未脱敏，导出时暴露安全凭证
+- 保留时间未定义，trace 永久裸奔或被意外清理
+- 导出前未做 scope check，泄露跨 workspace 信息
+-裁剪 trace 时破坏 run/artifact/approval 关联链，无法追溯
+- 本地绝对路径未脱敏，暴露用户系统信息

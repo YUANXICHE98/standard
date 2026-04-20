@@ -27,3 +27,12 @@
 ## Acceptance
 
 所有 session lifecycle 操作都应能引用这张矩阵解释自己的行为。
+
+## Common Failure Modes
+
+- branch 时临时态被错误继承，导致新 session 携带不应有的 override
+- merge 时审批态被隐式合并，导致审批责任链混乱
+- resume 后 pending approvals 丢失，任务无法继续
+- handoff 后 capability binding 未正确转移，新用户无法执行
+- policy snapshot 在 merge 时无冲突检查，导致策略冲突
+- persistent context sources 在 merge 时无冲突检查，导致上下文污染

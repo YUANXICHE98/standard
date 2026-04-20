@@ -90,3 +90,12 @@ const RuntimeTruthReport = {
 1. 有独立 truth test 报告
 2. 有证据链，不靠人工口头确认
 3. 验证失败会触发状态降级
+
+## Common Failure Modes
+
+- UI 显示 `real`，但运行时实际只有 prompt routing
+- capability 在 registry 存在，但 executor 未绑定或无法执行
+- 事件声称发出，但 payload 缺失关键 refs 无法关联
+- artifact 标记为 published，但实际只改了前端标签，未写入 artifact store
+- truth test 失败后仍维持原 UI 标注，未触发降级
+- 验证报告依赖人工口头确认，无自动化证据链

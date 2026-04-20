@@ -43,8 +43,8 @@
 - 想先看桌面工作台怎么做：
   `guides/vertical-proma-desktop-frontend-guide.md`
 
-- 想先看验收怎么测：
-  `benchmarks/vertical-proma-acceptance-test-matrix.md`
+- 想先看核心架构图：
+  `diagrams/vertical-proma-core-diagrams.md`（合并版，含 mermaid 图）
 
 - 想先看测试套件怎么分类、benchmark 和结果页怎么成对组织：
   `benchmarks/vertical-proma-test-benchmark-suite-standard.md`

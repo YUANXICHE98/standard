@@ -8,6 +8,19 @@
 
 - `benchmarks/<project>-compatibility-benchmark-results.md`
 
+## Header Template
+
+```md
+# <PROJECT> 兼容性测试结果
+
+- 对应 benchmark 文件：
+- 执行时间：
+- 执行模型 / 执行人：
+- 测试环境列表：
+- provider/model 组合：
+- 证据位置：
+```
+
 ## Result Block
 
 ```md

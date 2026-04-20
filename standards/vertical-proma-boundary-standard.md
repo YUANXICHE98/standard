@@ -242,16 +242,20 @@ Prompt 不是边界源头，而是编译产物。
 ### 5. Coordination Complexity
 
 - `solo`
-- `multi-tool`
-- `human-in-the-loop`
-- `multi-agent`
+- `multi-source`
+- `multi-role`
+- `handoff-critical`
+
+> 详细定义见 `standards/vertical-proma-hardness-runtime-standard.md`。
 
 ### 6. Recovery Cost
 
-- `cheap`
-- `moderate`
-- `expensive`
+- `low`
+- `medium`
+- `high`
 - `critical`
+
+> 详细定义见 `standards/vertical-proma-hardness-runtime-standard.md`。
 
 这 6 个维度不决定业务归属，但决定一个垂直场景需要什么 runtime 能力。
 

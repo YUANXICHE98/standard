@@ -1,5 +1,11 @@
 # Vertical PROMA Quickstart Checklist
 
+> **文档定位**：这是"执行清单版"（~400行），适合执行者边做边勾选。
+>
+> 概述版见 `guides/vertical-proma-adoption-guide.md`
+>
+> 详细实施手册见 `guides/vertical-proma-adoption-playbook.md`
+
 ## Goal
 
 这份文档是"一键建立"的入口。任何业务接入 VERTICAL PROMA 时，必须按此 checklist 逐项执行，否则会漏掉关键功能。
@@ -107,11 +113,11 @@
 
 | 序号 | 文档 | 状态 |
 |------|------|------|
-| 1 | `standards/vertical-proma-boundary-standard.md` | ☐ |
-| 2 | `architecture/vertical-proma-canonical-data-model.md` | ☐ |
-| 3 | `guides/vertical-proma-adoption-playbook.md` | ☐ |
-| 4 | `benchmarks/vertical-proma-acceptance-test-matrix.md` | ☐ |
-| 5 | `templates/vertical-proma-kernel-manifest-template.md` | ☐ |
+| 1 | `standards/vertical-proma-boundary-standard.md` | [ ] |
+| 2 | `architecture/vertical-proma-canonical-data-model.md` | [ ] |
+| 3 | `guides/vertical-proma-adoption-playbook.md` | [ ] |
+| 4 | `benchmarks/vertical-proma-acceptance-test-matrix.md` | [ ] |
+| 5 | `templates/vertical-proma-kernel-manifest-template.md` | [ ] |
 
 ### 0.2 准备业务信息
 
@@ -119,20 +125,20 @@
 
 | 信息项 | 说明 | 已填写 |
 |--------|------|--------|
-| 业务名称 | | ☐ |
-| 目标用户 | | ☐ |
-| 核心任务 | 至少 3 个 | ☐ |
-| 高风险操作 | | ☐ |
-| 需要的能力类型 | factor/strategy/model 等 | ☐ |
-| Session Profile | 至少 1 个 | ☐ |
+| 业务名称 | | [ ] |
+| 目标用户 | | [ ] |
+| 核心任务 | 至少 3 个 | [ ] |
+| 高风险操作 | | [ ] |
+| 需要的能力类型 | factor/strategy/model 等 | [ ] |
+| Session Profile | 至少 1 个 | [ ] |
 
 ### 0.3 先补三张表，再开工
 
 | 表名 | 最低要求 | 已填写 |
 |------|----------|--------|
-| 用户画像表 | 至少 3 类真实用户 | ☐ |
-| 任务族表 | 每类用户至少 3 个真实任务 | ☐ |
-| Skill-MCP 边界表 | 写清语义层、执行层、展示层分工 | ☐ |
+| 用户画像表 | 至少 3 类真实用户 | [ ] |
+| 任务族表 | 每类用户至少 3 个真实任务 | [ ] |
+| Skill-MCP 边界表 | 写清语义层、执行层、展示层分工 | [ ] |
 
 ### 0.4 真实服务前提检查
 
@@ -156,8 +162,8 @@
 
 | 交付物 | 文件路径 | 状态 |
 |--------|----------|------|
-| Kernel Manifest | `vertical-kernel/manifest.md` | ☐ |
-| 边界决策矩阵 | 哪些是 shell，哪些是 kernel | ☐ |
+| Kernel Manifest | `vertical-kernel/manifest.md` | [ ] |
+| 边界决策矩阵 | 哪些是 shell，哪些是 kernel | [ ] |
 
 ### 1.2 验收标准
 
@@ -177,15 +183,15 @@
 
 | 对象 | 模型类型 | 状态 |
 |------|----------|------|
-| VerticalKernelManifest | persistent | ☐ |
-| SessionManifest | runtime + persistent | ☐ |
-| TurnEnvelope | runtime + persistent | ☐ |
-| CapabilityRegistryEntry | persistent | ☐ |
-| CapabilityDraft | persistent | ☐ |
-| Artifact | persistent | ☐ |
-| ArtifactState | persistent | ☐ |
-| TraceEnvelope | runtime + persistent | ☐ |
-| PendingApprovalState | runtime + persistent | ☐ |
+| VerticalKernelManifest | persistent | [ ] |
+| SessionManifest | runtime + persistent | [ ] |
+| TurnEnvelope | runtime + persistent | [ ] |
+| CapabilityRegistryEntry | persistent | [ ] |
+| CapabilityDraft | persistent | [ ] |
+| Artifact | persistent | [ ] |
+| ArtifactState | persistent | [ ] |
+| TraceEnvelope | runtime + persistent | [ ] |
+| PendingApprovalState | runtime + persistent | [ ] |
 
 ### 2.2 验收标准
 
@@ -203,12 +209,12 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Session Profile | 会话模板定义 | ☐ |
-| Session Manifest | 运行时真相 | ☐ |
-| Session Store | 持久化层 | ☐ |
-| Session-Capability Binding | 能力绑定 | ☐ |
-| Session Hooks | 生命周期钩子 | ☐ |
-| TurnEnvelope | Turn 级上下文 | ☐ |
+| Session Profile | 会话模板定义 | [ ] |
+| Session Manifest | 运行时真相 | [ ] |
+| Session Store | 持久化层 | [ ] |
+| Session-Capability Binding | 能力绑定 | [ ] |
+| Session Hooks | 生命周期钩子 | [ ] |
+| TurnEnvelope | Turn 级上下文 | [ ] |
 
 ### 3.2 验收标准（必须全部通过）
 
@@ -227,11 +233,11 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Capability Type Schema | 能力类型定义 | ☐ |
-| Capability Registry | 能力注册表 | ☐ |
-| Version Rule | 版本演化规则 | ☐ |
-| Compatibility Rule | 兼容性规则 | ☐ |
-| Dependency Rule | 依赖规则 | ☐ |
+| Capability Type Schema | 能力类型定义 | [ ] |
+| Capability Registry | 能力注册表 | [ ] |
+| Version Rule | 版本演化规则 | [ ] |
+| Compatibility Rule | 兼容性规则 | [ ] |
+| Dependency Rule | 依赖规则 | [ ] |
 
 ### 4.2 验收标准
 
@@ -249,12 +255,12 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Intent Parser | 解析用户意图 | ☐ |
-| Operation Planner | 生成操作计划 | ☐ |
-| Draft Compiler | 编译草案 | ☐ |
-| Validator | 验证草案 | ☐ |
-| Registry Writer | 写入注册表 | ☐ |
-| Runtime Exposure | 暴露到运行时 | ☐ |
+| Intent Parser | 解析用户意图 | [ ] |
+| Operation Planner | 生成操作计划 | [ ] |
+| Draft Compiler | 编译草案 | [ ] |
+| Validator | 验证草案 | [ ] |
+| Registry Writer | 写入注册表 | [ ] |
+| Runtime Exposure | 暴露到运行时 | [ ] |
 
 ### 5.2 验收标准
 
@@ -273,11 +279,11 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Artifact Lifecycle | 生命周期管理 | ☐ |
-| Artifact Templates | 产物模板 | ☐ |
-| Publish Rule | 发布规则 | ☐ |
-| Archive Rule | 归档规则 | ☐ |
-| Supersede Rule | 替代规则 | ☐ |
+| Artifact Lifecycle | 生命周期管理 | [ ] |
+| Artifact Templates | 产物模板 | [ ] |
+| Publish Rule | 发布规则 | [ ] |
+| Archive Rule | 归档规则 | [ ] |
+| Supersede Rule | 替代规则 | [ ] |
 
 ### 6.2 验收标准
 
@@ -295,10 +301,10 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Pending Approval State | 审批状态 | ☐ |
-| Approval Decision Contract | 审批决策契约 | ☐ |
-| Failure Envelope | 失败封装 | ☐ |
-| Recovery Strategy | 恢复策略 | ☐ |
+| Pending Approval State | 审批状态 | [ ] |
+| Approval Decision Contract | 审批决策契约 | [ ] |
+| Failure Envelope | 失败封装 | [ ] |
+| Recovery Strategy | 恢复策略 | [ ] |
 
 ### 7.2 验收标准
 
@@ -316,9 +322,9 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Trace Envelope | 追踪封装 | ☐ |
-| Event Stream | 事件流 | ☐ |
-| 关联规则 | run/session/turn/artifact | ☐ |
+| Trace Envelope | 追踪封装 | [ ] |
+| Event Stream | 事件流 | [ ] |
+| 关联规则 | run/session/turn/artifact | [ ] |
 
 ### 8.2 验收标准
 
@@ -339,9 +345,9 @@
 
 | 交付物 | 说明 | 状态 |
 |--------|------|------|
-| Vertical Package Manifest | 包清单 | ☐ |
-| Compatibility Checks | 兼容性检查 | ☐ |
-| Import/Export Workflow | 导入导出流程 | ☐ |
+| Vertical Package Manifest | 包清单 | [ ] |
+| Compatibility Checks | 兼容性检查 | [ ] |
+| Import/Export Workflow | 导入导出流程 | [ ] |
 
 ### 9.2 验收标准
 
@@ -355,16 +361,16 @@
 
 | 序号 | 测试项 | 状态 |
 |------|--------|------|
-| 1 | 新会话创建，生成稳定 sessionId | ☐ |
-| 2 | 会话切换，binding/context/policy 重新装配 | ☐ |
-| 3 | 刷新恢复，session manifest 一致 | ☐ |
-| 4 | 临时 turn override，只影响当前 turn | ☐ |
-| 5 | capability draft -> validate -> register | ☐ |
-| 6 | 旧版本 capability 兼容解析 | ☐ |
-| 7 | branch / merge / handoff | ☐ |
-| 8 | approval reject / revise / expire | ☐ |
-| 9 | artifact publish / supersede | ☐ |
-| 10 | runtime truth 校验 | ☐ |
+| 1 | 新会话创建，生成稳定 sessionId | [ ] |
+| 2 | 会话切换，binding/context/policy 重新装配 | [ ] |
+| 3 | 刷新恢复，session manifest 一致 | [ ] |
+| 4 | 临时 turn override，只影响当前 turn | [ ] |
+| 5 | capability draft -> validate -> register | [ ] |
+| 6 | 旧版本 capability 兼容解析 | [ ] |
+| 7 | branch / merge / handoff | [ ] |
+| 8 | approval reject / revise / expire | [ ] |
+| 9 | artifact publish / supersede | [ ] |
+| 10 | runtime truth 校验 | [ ] |
 
 ### 前端真实使用补充门槛
 

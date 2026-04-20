@@ -8,8 +8,8 @@
 
 如果要看测试防呆，请去：
 
-- `/Users/cheyuanxi/Desktop/vertical-proma-docs-2026-04-07/benchmarks/vertical-proma-acceptance-test-matrix.md`
-- `/Users/cheyuanxi/Desktop/vertical-proma-docs-2026-04-07/guides/vertical-proma-quickstart-checklist.md`
+- `benchmarks/vertical-proma-acceptance-test-matrix.md`（本文档包）
+- `guides/vertical-proma-quickstart-checklist.md`（本文档包）
 
 ## Product-Side Interpretation
 
