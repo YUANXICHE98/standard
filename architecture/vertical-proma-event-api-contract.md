@@ -196,6 +196,44 @@ const EventEnvelope = {
 - `failure.recovered`
 - `failure.escalated`
 
+### Vertical PROMA Runtime Events (ScienceForge Implementation)
+
+基于ScienceForge实现的13种标准Trace事件类型：
+
+| Event Type | Payload | Description |
+|---|---|---|
+| `run.started` | `{ runId, runtimeKind, timestamp }` | Run开始执行 |
+| `decision.reached` | `{ decisionId, taskHardness, runtimeKind, approvalMode, capabilityBundle }` | Runtime Decision生成完成 |
+| `plan.created` | `{ planId, workflowId, stepCount, steps }` | Runtime Plan创建完成 |
+| `plan.step.advanced` | `{ planId, stepId, fromStatus, toStatus }` | Plan步骤状态推进 |
+| `plan.step.blocked` | `{ planId, stepId, reason, approvalId }` | Plan步骤因审批阻塞 |
+| `plan.step.failed` | `{ planId, stepId, error, recoveryStrategy }` | Plan步骤执行失败 |
+| `capability.resolved` | `{ capabilityId, bundleId, source }` | Capability包解析完成 |
+| `capability.execution.started` | `{ capabilityId, stepId, params }` | Capability执行开始 |
+| `capability.execution.completed` | `{ capabilityId, stepId, result }` | Capability执行完成 |
+| `capability.execution.failed` | `{ capabilityId, stepId, error }` | Capability执行失败 |
+| `artifact.created` | `{ artifactId, artifactType, lifecycle }` | Artifact创建完成 |
+| `approval.requested` | `{ approvalId, decisionObjectRef, requestedAction }` | 审批请求创建 |
+| `approval.decided` | `{ approvalId, decision, actorId }` | 审批决策完成 |
+| `approval.expired` | `{ approvalId, expiredAt }` | 审批请求过期 |
+
+**Trace Chain Linkage Events**:
+
+- `trace.chain.linked` - 关联decision/plan/capability/artifact到trace
+  ```js
+  {
+    traceId: '<trace-id>',
+    linkages: {
+      decisionId: '<decision-id>',
+      planId: '<plan-id>',
+      planStepIds: ['<step-id>'],
+      capabilityIds: ['<capability-id>'],
+      artifactIds: ['<artifact-id>']
+    },
+    linkedAt: '<timestamp>'
+  }
+  ```
+
 ## Core Implementation-Critical Contracts
 
 下面这些是别人接手平台时最需要的“不能猜”的正式事件。

@@ -216,20 +216,139 @@
 | trace runtime | trace-service | `<path>` | `<gap>` | `<owner>` |
 | invalidation | compilation-cache | `<path>` | `<gap>` | `<owner>` |
 
+## L2-L7 Layered Build Order (ScienceForge Implementation Path)
+
+参考ScienceForge实现经验，建议按以下分层顺序开发：
+
+### L2 业务内核层 (BE-6)
+**目标**: 建立业务语义基座
+
+**交付物**:
+- `kernel-manifest.json` - 平台业务定义（用户/任务/产物/成功标准/生命周期）
+- `kernel-loader.js` - 内核加载器，含校验和摘要生成
+- kernel-manifest系列API端点
+
+**验收**:
+- E2E测试通过（模块层 + API层 + 前端渲染）
+- 任意需求都能归类到shell/kernel/presentation/integration
+
+### L3 规划理解层 (BE-3 + UI-3)
+**目标**: 把"先做什么、再做什么"变成正式step
+
+**后端交付 (BE-3)**:
+- `runtime-plan.js` - Plan/Orchestrator层
+  - `createRuntimePlan()` - 创建正式Plan对象
+  - `advanceRuntimePlan()` - 推进step状态
+  - `markPlanStepBlocked()` - 标记阻塞
+  - `resumePlanFromBlocked()` - 从阻塞恢复
+- Plan对象持久化到独立存储
+
+**前端交付 (UI-3)**:
+- `renderRuntimePlan()` - Plan步骤列表渲染
+- `renderRuntimePlanStep()` - 单个step状态渲染
+
+**Plan对象结构**:
+```js
+{
+  id, runId, projectId, workflowId,
+  status: 'pending' | 'running' | 'blocked' | 'completed' | 'failed',
+  currentStepIndex,
+  steps: [{
+    stepId, index, name, label, planStepType, phase,
+    status, capabilityId, artifactId,
+    startedAt, completedAt, blockedAt, failedAt, error
+  }]
+}
+```
+
+### L4 参数确认层 (BE-2 + UI-2)
+**目标**: 每轮run创建后产出正式runtime decision
+
+**后端交付 (BE-2)**:
+- `runtime-decision.js` - Runtime Decision层
+  - `buildRuntimeDecision()` - 六字段决策生成
+  - 接入chat/agent主链路
+  - 写入run.metadata.runtimeDecision
+- **六个正式字段**:
+  - `taskHardness` - 六维硬度评估
+  - `runtimeKind` - chat | agent
+  - `approvalMode` - auto | suggest | require
+  - `clarifyNeeded` - boolean
+  - `capabilityBundle` - 能力包
+  - `decisionReason` - 决策理由
+
+**前端交付 (UI-2)**:
+- `renderRuntimeDecisionCard()` - Decision卡片渲染
+- 显示taskHardness/runtimeKind/approvalMode/clarifyNeeded
+
+**SSE集成**:
+- SSE流签名包含`runtimeDecision`和`runtimePlan`
+- 变更时推送`run_update`事件
+
+### L5 执行编排层 (BE-4 + UI-4)
+**目标**: 统一skill/mcp的选择逻辑和执行结果归一
+
+**后端交付 (BE-4)**:
+- `capability-resolver.js` - Capability Bundle层
+  - `parseExplicitCapabilityRefs()` - 解析@skillName和/mcpName
+  - `filterAllowedCapabilities()` - 过滤允许列表
+  - `mergeCapabilityBundle()` - 合并显式和推断
+  - `resolveCapabilityBundle()` - 统一解析
+- `runtime-executor.js` - 执行器层
+  - `executeCapabilityStep()` - 统一执行入口
+- `runtime-orchestrator.js` - 调度器层
+
+**前端交付 (UI-4)**:
+- `renderCapabilityExecutionList()` - 能力执行账单
+- `renderCapabilityExecutionItem()` - 单个能力结果
+
+### L6 运行时真相层 (BE-5 + UI-5/UI-6)
+**目标**: trace/artifact/failure串成证据链
+
+**后端交付 (BE-5)**:
+- `linkTraceChain()` - 关联decision/plan/capability/artifact到trace
+- **13种标准Trace事件类型**:
+  - Run: `run_started`, `run_completed`, `run_failed`
+  - Decision: `decision_reached`
+  - Plan: `plan_created`, `plan_step_advanced`, `plan_step_blocked`, `plan_step_failed`
+  - Capability: `capability_resolved`, `capability_execution_started`, `capability_execution_completed`, `capability_execution_failed`
+  - Artifact: `artifact_created`
+  - Approval: `approval_requested`, `approval_decided`, `approval_expired`
+
+**前端交付 (UI-5/UI-6)**:
+- `renderRuntimeControls()` - 继续/重试/停止按钮
+- `renderTraceSummaryPanel()` - Trace证据链面板
+
+### L7 产物沉淀层 (BE-7)
+**目标**: artifact支持版本化和生命周期
+
+**后端交付**:
+- `saveArtifact()` 增加字段: `version`, `supersededBy`, `lifecycle`
+- `PATCH /api/artifacts/:id/publish` - 发布artifact
+- `POST /api/artifacts/:id/supersede` - 标记被替代
+
+**前端交付**:
+- `renderArtifactLifecycleBadge()` - lifecycle徽章
+- `renderArtifactVersionBadge()` - 版本号徽章
+- `showArtifactDetailModal()` - 版本历史入口
+
 ## Default Build Order
 
 建议默认按下面顺序开发，不要打乱：
 
-1. `kernel + data model`
-2. `session store`
-3. `capability registry`
-4. `binding + context assembly`
-5. `turn dispatch`
-6. `artifact lifecycle`
-7. `approval + recovery`
-8. `trace + streaming`
-9. `conversation-native capability ops`
-10. `package import/export`
+1. `kernel + data model` (L2)
+2. `runtime decision` (L4 BE-2)
+3. `runtime plan` (L3 BE-3)
+4. `capability resolver` (L5 BE-4)
+5. `session store`
+6. `capability registry`
+7. `binding + context assembly`
+8. `turn dispatch`
+9. `artifact lifecycle` (L7)
+10. `approval + recovery`
+11. `trace + streaming` (L6)
+12. `conversation-native capability ops`
+13. `package import/export`
 
 ## Anti-Patterns
 

@@ -306,6 +306,110 @@ const ScopeEnvelope = {
 
 ## Runtime Models
 
+### RuntimeDecision
+
+运行时决策对象是BE-2层的核心产出，在每次run创建时生成，决定整个执行路径。
+
+```js
+const RuntimeDecision = {
+  // 核心六字段（来自buildRuntimeDecision()）
+  taskHardness: {
+    epistemicOpenness: 'closed' | 'bounded-open' | 'open-ended',
+    executionDepth: 'single-turn' | 'tool-loop' | 'workflow' | 'agentic',
+    sideEffectRisk: 'none' | 'reversible' | 'approval-required' | 'high-stakes',
+    artifactSpecificity: 'freeform-text' | 'typed-summary' | 'domain-record' | 'production-change',
+    coordinationComplexity: 'solo' | 'multi-source' | 'multi-role' | 'handoff-critical',
+    recoveryCost: 'low' | 'medium' | 'high' | 'critical'
+  },
+  runtimeKind: 'chat' | 'agent',
+  approvalMode: 'auto' | 'suggest' | 'require',
+  clarifyNeeded: boolean,
+  capabilityBundle: {
+    explicitSkills: ['<skill-id>'],
+    explicitMcps: ['<mcp-id>'],
+    inferredCapabilities: ['<capability-id>'],
+    mergedBundle: ['<resolved-capability-id>'],
+    mergeStrategy: 'explicit-only' | 'inferred-only' | 'explicit-priority' | 'union'
+  },
+  decisionReason: '<rationale-string>',
+  
+  // 元数据
+  decisionId: '<decision-id>',
+  runId: '<run-id>',
+  projectId: '<project-id>',
+  createdAt: '<timestamp>'
+}
+```
+
+### RuntimePlan
+
+运行时计划对象是BE-3层的核心产出，定义执行的步骤序列。
+
+```js
+const RuntimePlan = {
+  id: '<plan-id>',
+  runId: '<run-id>',
+  projectId: '<project-id>',
+  workflowId: '<workflow-id>',
+  status: 'pending' | 'running' | 'blocked' | 'completed' | 'failed',
+  currentStepIndex: number,
+  steps: [{
+    stepId: '<step-id>',
+    index: number,
+    name: '<step-name>',
+    label: '<display-label>',
+    planStepType: '<type-id>',
+    phase: 'capability_execution' | 'llm_synthesis' | 'writeback_complete' | 'context_build' | 'capability_selection',
+    status: 'pending' | 'running' | 'completed' | 'blocked' | 'failed',
+    capabilityId: '<capability-id>',
+    artifactId: '<artifact-id>',
+    startedAt: '<timestamp>',
+    completedAt: '<timestamp>',
+    blockedAt: '<timestamp>',
+    failedAt: '<timestamp>',
+    error: '<error-message>'
+  }],
+  createdAt: '<timestamp>',
+  updatedAt: '<timestamp>'
+}
+```
+
+### TraceEventTypes
+
+Trace事件类型定义（13种标准事件）：
+
+```js
+const TRACE_EVENT_TYPES = {
+  // Run生命周期
+  RUN_STARTED: 'run_started',
+  RUN_COMPLETED: 'run_completed',
+  RUN_FAILED: 'run_failed',
+  
+  // Decision事件
+  DECISION_REACHED: 'decision_reached',
+  
+  // Plan事件
+  PLAN_CREATED: 'plan_created',
+  PLAN_STEP_ADVANCED: 'plan_step_advanced',
+  PLAN_STEP_BLOCKED: 'plan_step_blocked',
+  PLAN_STEP_FAILED: 'plan_step_failed',
+  
+  // Capability事件
+  CAPABILITY_RESOLVED: 'capability_resolved',
+  CAPABILITY_EXECUTION_STARTED: 'capability_execution_started',
+  CAPABILITY_EXECUTION_COMPLETED: 'capability_execution_completed',
+  CAPABILITY_EXECUTION_FAILED: 'capability_execution_failed',
+  
+  // Artifact事件
+  ARTIFACT_CREATED: 'artifact_created',
+  
+  // Approval事件
+  APPROVAL_REQUESTED: 'approval_requested',
+  APPROVAL_DECIDED: 'approval_decided',
+  APPROVAL_EXPIRED: 'approval_expired'
+}
+```
+
 ### SessionManifest
 
 这是运行态会话对象的真相。
@@ -460,6 +564,91 @@ const ApprovalDecision = {
   rationale: '<reason>',
   decidedAt: '<timestamp>',
   patch: {}
+}
+```
+
+### CapabilityBundle
+
+能力包解析结果，由capability-resolver.js产出。
+
+```js
+const CapabilityBundle = {
+  // 显式引用（从用户输入解析）
+  explicitRefs: [{
+    type: 'skill' | 'mcp',
+    name: '<ref-name>',
+    source: 'inline' | 'memory' | 'binding'
+  }],
+  
+  // 自动推断（从kernel manifest和task推断）
+  inferred: [{
+    capabilityId: '<capability-id>',
+    confidence: number,
+    reason: '<inference-rationale>'
+  }],
+  
+  // 合并后的最终bundle
+  resolved: [{
+    capabilityId: '<capability-id>',
+    type: 'skill' | 'mcp',
+    source: 'explicit' | 'inferred' | 'merged',
+    executable: boolean,
+    params: {}
+  }],
+  
+  // 元数据
+  resolutionStrategy: 'explicit-only' | 'inferred-only' | 'explicit-priority' | 'union',
+  resolvedAt: '<timestamp>',
+  resolverVersion: '<version-id>'
+}
+```
+
+### TraceChainLinkage
+
+Trace链关联对象，用于linkTraceChain()方法。
+
+```js
+const TraceChainLinkage = {
+  traceId: '<trace-id>',
+  linkages: {
+    decisionId: '<decision-id>',
+    planId: '<plan-id>',
+    planStepIds: ['<step-id>'],
+    capabilityIds: ['<capability-id>'],
+    artifactIds: ['<artifact-id>'],
+    approvalIds: ['<approval-id>']
+  },
+  linkedAt: '<timestamp>'
+}
+```
+
+### SSEStreamSignature
+
+SSE流签名，用于检测变更并推送更新。
+
+```js
+const SSEStreamSignature = {
+  // 核心字段（用于变更检测）
+  status: '<run-status>',
+  eventsCount: number,
+  artifactCount: number,
+  lastEventAt: '<timestamp>',
+  updatedAt: '<timestamp>',
+  
+  // Vertical PROMA扩展字段
+  runtimeDecision: '<serialized-runtime-decision>',
+  runtimePlan: '<serialized-runtime-plan>',
+  
+  // 签名生成
+  buildSignature: (detail) => [
+    detail.status,
+    detail.eventsCount,
+    detail.artifactCount,
+    detail.lastEventAt,
+    detail.updatedAt,
+    JSON.stringify(detail.runtimeDecision),
+    JSON.stringify(detail.runtimePlan)
+  ].join('|')
 }
 ```
 
