@@ -10,7 +10,7 @@
 
 参考代码仓库：
 
-- `/Users/cheyuanxi/Documents/projects/scienceforge`
+- `ScienceForge` 项目仓库（本地开发路径或 GitHub 镜像）
 
 ## Reading Rule
 

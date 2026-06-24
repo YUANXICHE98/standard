@@ -72,3 +72,12 @@ const SupersedeRelation = {
 2. supersede 有正式关系对象
 3. archive 与 supersede 语义分离
 4. rollback 不依赖篡改历史 artifact
+
+## Common Failure Modes
+
+- published artifact 被原地修改，破坏历史一致性
+- supersede 关系未建立，旧引用无法追溯新版本
+- archive 与 supersede 混用，下线与替代语义混淆
+- rollback 直接修改历史 artifact，破坏不可变性
+- working artifact 未正确升级到 committed/published，导致产物丢失
+- supersede 链断裂，无法完整追溯版本历史

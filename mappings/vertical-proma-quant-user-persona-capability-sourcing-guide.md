@@ -23,7 +23,7 @@
 凡提到 `PROMA` 或 `Vertical PROMA`，默认参考：
 
 - Upstream PROMA: `https://github.com/ErlichLiu/Proma`
-- Local Vertical docs: `/Users/cheyuanxi/Desktop/vertical-proma-docs-2026-04-07`
+- Vertical PROMA Docs: 本文档包（当前目录）
 
 这份文档同时参考了当前公开生态中的一些常见开源项目，用来判断“哪些更适合放到平台库里”：
 

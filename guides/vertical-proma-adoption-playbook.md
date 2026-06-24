@@ -1,5 +1,11 @@
 # Vertical PROMA Adoption Playbook
 
+> **文档定位**：这是"详细手册版"（~320行），适合工程师落地执行。
+>
+> 概述版见 `guides/vertical-proma-adoption-guide.md`
+>
+> 执行检查清单见 `guides/vertical-proma-quickstart-checklist.md`
+
 ## Goal
 
 这份文档不是讲理念，而是给“要直接完善平台的人”一份可执行手册。

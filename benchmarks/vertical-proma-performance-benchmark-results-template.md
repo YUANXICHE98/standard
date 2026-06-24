@@ -8,6 +8,19 @@
 
 - `benchmarks/<project>-performance-benchmark-results.md`
 
+## Header Template
+
+```md
+# <PROJECT> 性能测试结果
+
+- 对应 benchmark 文件：
+- 执行时间：
+- 执行模型 / 执行人：
+- 测试环境：
+- 负载配置：
+- 证据位置：
+```
+
 ## Result Block
 
 ```md

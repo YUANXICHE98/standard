@@ -8,6 +8,18 @@
 
 - `benchmarks/<project>-usability-benchmark-results.md`
 
+## Header Template
+
+```md
+# <PROJECT> 易用性测试结果
+
+- 对应 benchmark 文件：
+- 执行时间：
+- 执行模型 / 执行人：
+- 用户画像来源：
+- 录屏位置：
+```
+
 ## Result Block
 
 ```md

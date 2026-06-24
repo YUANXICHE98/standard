@@ -8,6 +8,18 @@
 
 - `benchmarks/<project>-ui-benchmark-results.md`
 
+## Header Template
+
+```md
+# <PROJECT> 界面测试结果
+
+- 对应 benchmark 文件：
+- 执行时间：
+- 执行模型 / 执行人：
+- 前端框架版本：
+- 截图位置：
+```
+
 ## Result Block
 
 ```md

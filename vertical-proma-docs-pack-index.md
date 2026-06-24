@@ -104,7 +104,7 @@
 - `records/`
   日期化问题台账、复盘和 recurring issue
 - `diagrams/`
-  图形草稿和图目录
+  核心架构图（已合并文字索引与 mermaid 实现为单文件）
 - `examples/`
   示例对象和示例报告
 
@@ -119,10 +119,14 @@
 
 ### 想先接一个新业务
 
-1. `guides/vertical-proma-quickstart-checklist.md`
-2. `guides/vertical-proma-adoption-guide.md`
-3. `guides/vertical-proma-adoption-playbook.md`
-4. `benchmarks/vertical-proma-acceptance-test-matrix.md`
+三份文档按深度分层：
+
+1. `guides/vertical-proma-adoption-guide.md`（概述版，~120行）→ 决策层快速理解
+2. `guides/vertical-proma-adoption-playbook.md`（详细版，~320行）→ 工程师落地执行
+3. `guides/vertical-proma-quickstart-checklist.md`（清单版，~400行）→ 执行者边做边勾选
+
+验收标准：
+- `benchmarks/vertical-proma-acceptance-test-matrix.md`
 
 ### 想先做桌面工作台
 

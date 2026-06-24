@@ -8,6 +8,19 @@
 
 - `benchmarks/<project>-security-benchmark-results.md`
 
+## Header Template
+
+```md
+# <PROJECT> 安全测试结果
+
+- 对应 benchmark 文件：
+- 执行时间：
+- 执行模型 / 执行人：
+- 测试环境：
+- 权限模型版本：
+- 证据位置：
+```
+
 ## Result Block
 
 ```md

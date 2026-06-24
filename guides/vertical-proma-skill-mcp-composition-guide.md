@@ -217,8 +217,8 @@ agent 自己在平台外把事做完，再把结果塞回页面，这是最需�
 
 建议所有 Vertical 项目在接入时都直接引用：
 
-- `/Users/cheyuanxi/Desktop/vertical-proma-docs-2026-04-07/benchmarks/vertical-proma-acceptance-test-matrix.md`
-- `/Users/cheyuanxi/Desktop/vertical-proma-docs-2026-04-07/guides/vertical-proma-quickstart-checklist.md`
-- `https://github.com/ErlichLiu/Proma`
+- `benchmarks/vertical-proma-acceptance-test-matrix.md`（本文档包）
+- `guides/vertical-proma-quickstart-checklist.md`（本文档包）
+- `https://github.com/ErlichLiu/Proma`（上游 PROMA）
 
 把 `Skill + MCP` 的拼装、验真、展示统一纳入同一套接入标准。

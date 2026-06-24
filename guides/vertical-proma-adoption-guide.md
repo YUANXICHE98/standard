@@ -1,5 +1,11 @@
 # Vertical PROMA Adoption Guide
 
+> **文档定位**：这是"概述版"（~120行），适合决策层快速理解接入流程。
+>
+> 详细实施手册见 `guides/vertical-proma-adoption-playbook.md`
+>
+> 执行检查清单见 `guides/vertical-proma-quickstart-checklist.md`
+
 ## Goal
 
 这份文档是“怎么把任意业务接进来”的标准流程版，不再停在理念层。
