@@ -171,6 +171,138 @@
 - `revised` 必须明确生成新的输入要求或 patch，不允许只返回一句“请修改”
 - `expired` 后原 run 不得自动继续执行
 
+## Plan State Machine (BE-3 Layer)
+
+Plan状态机定义运行时计划的完整生命周期。
+
+### States
+
+- `pending` - 计划已创建，等待开始执行
+- `running` - 计划正在执行中
+- `blocked` - 当前步骤被阻塞（等待审批或人工介入）
+- `completed` - 所有步骤执行完成
+- `failed` - 执行过程中出现不可恢复错误
+
+### PlanStep States
+
+每个步骤独立维护状态：
+
+- `pending` - 步骤等待执行
+- `running` - 步骤正在执行
+- `completed` - 步骤执行完成
+- `blocked` - 步骤被阻塞（如需要审批）
+- `failed` - 步骤执行失败
+
+### Required Transitions
+
+| From | Event | To | Handler | Notes |
+|---|---|---|---|---|
+| `pending` | `plan.created` | `running` | `createRuntimePlan()` | 计划创建后立即进入running |
+| `running` | `plan_step.started` | `running` | `advanceRuntimePlan()` | 步骤开始执行，更新currentStepIndex |
+| `running` | `plan_step.completed` | `running` | `advanceRuntimePlan()` | 步骤完成，推进到下一步 |
+| `running` | `approval.requested` | `blocked` | `markPlanStepBlocked()` | 当前步骤需要审批 |
+| `blocked` | `approval.decided` + approved | `running` | `resumePlanFromBlocked()` | 审批通过，恢复执行 |
+| `blocked` | `approval.decided` + rejected | `failed` | `markPlanStepFailed()` | 审批拒绝，计划失败 |
+| `blocked` | `approval.expired` | `failed` | `markPlanStepFailed()` | 审批超时 |
+| `running` | `plan_step.failed` | `failed` | `markPlanStepFailed()` | 步骤执行失败 |
+| `running` | `plan.all_steps_completed` | `completed` | `finalizeRuntimePlan()` | 所有步骤完成 |
+
+### Plan Step Type Mapping
+
+Chat模式三步：
+```
+capability_execution → llm_synthesis → writeback_complete
+```
+
+Agent模式五步：
+```
+context_build → capability_selection → capability_execution → llm_synthesis → writeback_complete
+```
+
+### State Transition Functions
+
+```js
+// 创建计划并进入running状态
+function createRuntimePlan({ projectId, runId, workflowId, runtimeKind }) {
+  return {
+    id: generatePlanId(),
+    projectId, runId, workflowId,
+    status: 'running',
+    currentStepIndex: 0,
+    steps: buildStepsFromWorkflow(workflowId, runtimeKind),
+    createdAt: now(),
+    updatedAt: now()
+  };
+}
+
+// 推进计划到下一步
+function advanceRuntimePlan(plan) {
+  const currentStep = plan.steps[plan.currentStepIndex];
+  currentStep.status = 'completed';
+  currentStep.completedAt = now();
+  
+  if (plan.currentStepIndex < plan.steps.length - 1) {
+    plan.currentStepIndex++;
+    const nextStep = plan.steps[plan.currentStepIndex];
+    nextStep.status = 'running';
+    nextStep.startedAt = now();
+    plan.status = 'running';
+  } else {
+    plan.status = 'completed';
+  }
+  plan.updatedAt = now();
+  return plan;
+}
+
+// 标记当前步骤为blocked
+function markPlanStepBlocked(plan, stepIndex, reason) {
+  const step = plan.steps[stepIndex];
+  step.status = 'blocked';
+  step.blockedAt = now();
+  step.blockReason = reason;
+  plan.status = 'blocked';
+  plan.updatedAt = now();
+  return plan;
+}
+
+// 从blocked状态恢复
+function resumePlanFromBlocked(plan) {
+  if (plan.status !== 'blocked') return plan;
+  
+  const blockedStep = plan.steps[plan.currentStepIndex];
+  blockedStep.status = 'running';
+  blockedStep.resumedAt = now();
+  plan.status = 'running';
+  plan.updatedAt = now();
+  return plan;
+}
+
+// 标记步骤失败
+function markPlanStepFailed(plan, stepIndex, error) {
+  const step = plan.steps[stepIndex];
+  step.status = 'failed';
+  step.failedAt = now();
+  step.error = error;
+  plan.status = 'failed';
+  plan.updatedAt = now();
+  return plan;
+}
+```
+
+### Required Rules
+
+1. **Current Step Index**: `currentStepIndex`必须指向当前正在执行的步骤
+2. **Step Status Sync**: 当步骤状态变更时，必须同步更新plan的状态
+3. **Blocking Cascading**: 当步骤被block时，整个plan进入blocked状态
+4. **Recovery Entry**: 从blocked恢复时，必须从阻塞点继续，不能跳过
+5. **Failure Terminal**: failed状态是终态，需要显式retry才能重新执行
+
+### Forbidden Transitions
+
+- `completed -> running`（不允许重新执行已完成的计划）
+- `failed -> running`（必须经过retry或resume操作）
+- `blocked -> completed`（必须经过approve决策）
+
 ## Recovery Rules
 
 ### Session

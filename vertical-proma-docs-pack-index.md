@@ -124,6 +124,17 @@
 3. `guides/vertical-proma-adoption-playbook.md`
 4. `benchmarks/vertical-proma-acceptance-test-matrix.md`
 
+### 跨平台通用规范
+
+不限定于特定平台的软件构建标准：
+
+- `guides/vertical-proma-software-construction-standard.md` - 通用软件构建规范
+  - L2-L7分层架构定义
+  - 核心对象结构（RuntimeDecision/RuntimePlan/Trace等）
+  - 实施优先级（P0-P3）
+  - 验收测试矩阵
+  - 反模式清单
+
 ### 想先做桌面工作台
 
 1. `guides/vertical-proma-desktop-frontend-guide.md`
